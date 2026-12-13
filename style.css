@@ -273,46 +273,59 @@ h2 {
   color: var(--destaque);
 }
 
-/* Engrenagens: o desenho técnico do topo */
-.desenho {
-  width: 100%;
-  max-width: 24rem;
-  justify-self: center;
-  fill: none;
-  stroke: var(--texto);
-  stroke-width: 2;
-  stroke-linejoin: round;
+/* Editor de código do topo (escuro nos dois temas, como num editor) */
+.editor {
+  min-width: 0;
+  background: #101a27;
+  color: #dbe6f3;
+  border: 1px solid #2a3a4c;
+  border-radius: 0.75rem;
+  overflow: hidden;
 }
 
-.desenho .eixos {
-  stroke: var(--destaque);
-  stroke-width: 1;
-  stroke-dasharray: 14 4 3 4;
+.editor-barra {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #2a3a4c;
+  font-size: 0.875rem;
+  color: #a3b3c4;
 }
 
-.desenho .cota {
-  stroke: var(--destaque);
-  stroke-width: 1;
+.editor pre {
+  padding: 1.25rem;
+  overflow-x: auto;
+  font: 0.9rem/1.9 ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
-.desenho text {
-  fill: var(--destaque);
-  stroke: none;
-  font-size: 14px;
-  text-anchor: middle;
-}
+.linha { display: block; }
+.palavra { color: #c9a0ff; }
+.chave { color: #7aa9ff; }
+.texto { color: #8fd9a8; }
 
-.grande {
-  transform-origin: 150px 230px;
-}
-
+/* As linhas aparecem uma a uma, como se fossem digitadas */
 @media (prefers-reduced-motion: no-preference) {
-  .grande { animation: girar 40s linear infinite; }
-  .pequena { animation: girar 20s linear infinite reverse; }
+  .linha { animation: surgir 0.3s both; animation-delay: calc(var(--i) * 0.25s); }
 }
 
-@keyframes girar {
-  to { transform: rotate(360deg); }
+@keyframes surgir {
+  from { opacity: 0; }
+}
+
+/* Ferramentas: lista em linhas, diferente dos cartões de projetos */
+.ferramentas {
+  list-style: none;
+  border-top: 1px solid var(--linha);
+}
+
+.ferramentas li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.ferramentas p {
+  color: var(--suave);
 }
 
 /* Sobre mim: ficha inspirada na legenda de um desenho técnico */
@@ -400,6 +413,6 @@ footer {
 
 @media (max-width: 40rem) {
   section { padding-block: 3rem; }
-  .desenho { max-width: 17rem; }
+  .editor pre { font-size: 0.75rem; padding: 1rem; }
   .ficha div { grid-template-columns: 6.5rem 1fr; }
 }

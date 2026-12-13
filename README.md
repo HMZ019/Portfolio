@@ -4,7 +4,7 @@ Meu site pessoal: quem sou, meus projetos e como falar comigo. Sou Técnico em M
 
 ## Funcionalidades
 
-- Seções de início, sobre mim, projetos e contato
+- Seções de início, sobre mim, ferramentas, projetos e contato
 - Layout para celular e computador
 - Modo escuro, que segue o sistema e lembra a escolha
 

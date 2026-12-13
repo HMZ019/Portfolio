@@ -23,6 +23,7 @@
     <nav aria-label="Principal">
       <a href="#inicio">Início</a>
       <a href="#sobre">Sobre mim</a>
+      <a href="#ferramentas">Ferramentas</a>
       <a href="#projetos">Projetos</a>
       <a href="#contato">Contato</a>
       <button id="tema" type="button">Modo escuro</button>
@@ -39,22 +40,10 @@
           <a class="botao vazado" href="#contato">Falar comigo</a>
         </div>
       </div>
-      <svg class="desenho" viewBox="0 0 370 410" aria-hidden="true">
-        <g class="engrenagem grande">
-          <path d="M219.7,147.5 L237.7,134.1 L245.9,142.3 L232.5,160.3 L238.7,168.4 L259.6,160.1 L265.4,170.1 L247.7,184.0 L251.6,193.4 L273.9,190.8 L276.9,202.0 L256.3,210.9 L257.6,221.0 L279.9,224.2 L279.9,235.8 L257.6,239.0 L256.3,249.1 L276.9,258.0 L273.9,269.2 L251.6,266.6 L247.7,276.0 L265.4,289.9 L259.6,299.9 L238.7,291.6 L232.5,299.7 L245.9,317.7 L237.7,325.9 L219.7,312.5 L211.6,318.7 L219.9,339.6 L209.9,345.4 L196.0,327.7 L186.6,331.6 L189.2,353.9 L178.0,356.9 L169.1,336.3 L159.0,337.6 L155.8,359.9 L144.2,359.9 L141.0,337.6 L130.9,336.3 L122.0,356.9 L110.8,353.9 L113.4,331.6 L104.0,327.7 L90.1,345.4 L80.1,339.6 L88.4,318.7 L80.3,312.5 L62.3,325.9 L54.1,317.7 L67.5,299.7 L61.3,291.6 L40.4,299.9 L34.6,289.9 L52.3,276.0 L48.4,266.6 L26.1,269.2 L23.1,258.0 L43.7,249.1 L42.4,239.0 L20.1,235.8 L20.1,224.2 L42.4,221.0 L43.7,210.9 L23.1,202.0 L26.1,190.8 L48.4,193.4 L52.3,184.0 L34.6,170.1 L40.4,160.1 L61.3,168.4 L67.5,160.3 L54.1,142.3 L62.3,134.1 L80.3,147.5 L88.4,141.3 L80.1,120.4 L90.1,114.6 L104.0,132.3 L113.4,128.4 L110.8,106.1 L122.0,103.1 L130.9,123.7 L141.0,122.4 L144.2,100.1 L155.8,100.1 L159.0,122.4 L169.1,123.7 L178.0,103.1 L189.2,106.1 L186.6,128.4 L196.0,132.3 L209.9,114.6 L219.9,120.4 L211.6,141.3Z"/>
-          <circle cx="150" cy="230" r="72"/>
-          <circle cx="150" cy="230" r="24"/>
-          <path d="M150 158V206 M150 254V302 M78 230H126 M174 230H222"/>
-        </g>
-        <g class="engrenagem pequena" style="transform-origin: 277.3px 102.7px">
-          <path d="M240.3,133.3 L220.0,143.0 L213.8,132.2 L232.3,119.5 L230.0,110.7 L207.6,108.9 L207.6,96.5 L230.0,94.7 L232.3,86.0 L213.8,73.2 L220.0,62.5 L240.3,72.1 L246.7,65.7 L237.0,45.5 L247.8,39.2 L260.5,57.7 L269.3,55.4 L271.1,33.0 L283.5,33.0 L285.3,55.4 L294.0,57.7 L306.8,39.2 L317.5,45.5 L307.9,65.7 L314.3,72.1 L334.5,62.5 L340.8,73.2 L322.3,86.0 L324.6,94.7 L347.0,96.5 L347.0,108.9 L324.6,110.7 L322.3,119.5 L340.8,132.2 L334.5,143.0 L314.3,133.3 L307.9,139.7 L317.5,160.0 L306.8,166.2 L294.0,147.7 L285.3,150.0 L283.5,172.4 L271.1,172.4 L269.3,150.0 L260.5,147.7 L247.8,166.2 L237.0,160.0 L246.7,139.7Z"/>
-          <circle cx="277.3" cy="102.7" r="16"/>
-          <circle cx="277.3" cy="72.7" r="5"/>
-        </g>
-        <path class="eixos" d="M5 230H295 M150 85V375 M192.3 102.7H362.3 M277.3 17.7V187.7"/>
-        <path class="cota" d="M30 240V398 M270 240V398 M30 390H270 M40 386L30 390L40 394 M260 386L270 390L260 394"/>
-        <text x="150" y="384">&#216; 240</text>
-      </svg>
+      <div class="editor">
+        <div class="editor-barra">dev.js</div>
+        <pre><code><span class="linha" style="--i:0"><span class="palavra">const</span> dev = {</span><span class="linha" style="--i:1">  <span class="chave">nome</span>: <span class="texto">"Humberto"</span>,</span><span class="linha" style="--i:2">  <span class="chave">cidade</span>: <span class="texto">"Manaus"</span>,</span><span class="linha" style="--i:3">  <span class="chave">base</span>: <span class="texto">"Mecatrônica"</span>,</span><span class="linha" style="--i:4">  <span class="chave">foco</span>: <span class="texto">"Software"</span>,</span><span class="linha" style="--i:5">  <span class="chave">ferramentas</span>: [<span class="texto">"Claude"</span>, <span class="texto">"Antigravity"</span>],</span><span class="linha" style="--i:6">};</span></code></pre>
+      </div>
     </section>
 
     <section id="sobre">
@@ -66,8 +55,19 @@
         <div><dt>Cidade</dt><dd>Manaus (AM)</dd></div>
         <div><dt>Formação</dt><dd>Técnico em Mecatrônica</dd></div>
         <div><dt>Estudando</dt><dd>HTML, CSS e JavaScript</dd></div>
-        <div><dt>Objetivo</dt><dd>Atuar como programador</dd></div>
+        <div><dt>Objetivo</dt><dd>Me especializar em software</dd></div>
       </dl>
+    </section>
+
+    <section id="ferramentas">
+      <h2>Ferramentas</h2>
+      <ul class="ferramentas">
+        <li><h3>Claude</h3><p>IA da Anthropic. Me ajuda a planejar, entender e revisar código.</p></li>
+        <li><h3>Antigravity</h3><p>Ambiente de desenvolvimento do Google com agentes de IA.</p></li>
+        <li><h3>HTML, CSS e JavaScript</h3><p>A base deste site, sem framework.</p></li>
+        <li><h3>Git e GitHub</h3><p>Guardam o histórico e o código dos projetos.</p></li>
+        <li><h3>Vercel</h3><p>Publica o site a cada envio para o GitHub.</p></li>
+      </ul>
     </section>
 
     <section id="projetos">
@@ -79,7 +79,7 @@
           <p>Este site, feito com HTML, CSS e JavaScript puros.</p>
           <div class="links">
             <a href="https://github.com/HMZ019/portfolio">GitHub</a>
-            <a href="#">Ver site</a>
+            <a href="https://portfolio-gamma-lake-50.vercel.app/">Ver site</a>
           </div>
         </article>
 
