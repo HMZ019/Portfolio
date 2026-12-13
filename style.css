@@ -1,0 +1,405 @@
+/* Cores e medidas em um só lugar (cada cor tem a versão clara e a escura) */
+:root {
+  color-scheme: light dark; /* segue o sistema; o botão pode forçar um dos dois */
+  --fundo: light-dark(#f7f9fb, #0f1720);
+  --superficie: light-dark(#ffffff, #17222e);
+  --texto: light-dark(#14202e, #e6edf5);
+  --suave: light-dark(#4d5d70, #a3b3c4);
+  --destaque: light-dark(#1456d9, #7aa9ff);
+  --linha: light-dark(#d5dee8, #2a3a4c);
+  --selo: light-dark(#8a5200, #f0b45a);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: 4rem; /* o menu fixo não cobre o título */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+a {
+  color: var(--destaque);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+/* Menu */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--linha);
+}
+
+nav,
+section,
+footer {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+}
+
+nav a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--destaque);
+}
+
+/* Seções */
+section {
+  padding-block: 4rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+section p {
+  max-width: 60ch;
+}
+
+/* Início: fundo de papel milimetrado, referência ao desenho técnico */
+#inicio {
+  max-width: none;
+  padding-block: 7rem;
+  /* mantém o texto alinhado com as outras seções */
+  padding-inline: max(1.5rem, (100% - 61rem) / 2);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--linha) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--linha) 60%, transparent) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+#inicio h1 {
+  font-size: clamp(2.75rem, 12vw, 4.5rem); /* cresce com a tela */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#inicio p {
+  max-width: 32ch;
+  margin-top: 0.75rem;
+  font-size: 1.375rem;
+  color: var(--suave);
+}
+
+/* Cartões de projetos */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+}
+
+.cartao p {
+  color: var(--suave);
+}
+
+.selo {
+  font-size: 0.875rem;
+  color: var(--selo);
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: 0 0.75rem;
+}
+
+/* Links do cartão lado a lado, sempre no rodapé dele */
+.links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;
+}
+
+/* Contato e rodapé */
+#contato ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  list-style: none;
+  font-size: 1.125rem;
+}
+
+footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--linha);
+  color: var(--suave);
+}
+
+/* Área de toque maior nos links */
+nav a,
+.links a,
+#contato a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+nav {
+  padding-block: 0.5rem;
+}
+
+/* Celular */
+@media (max-width: 40rem) {
+  html {
+    scroll-padding-top: 7rem; /* no celular o menu ocupa duas linhas */
+  }
+
+  nav {
+    justify-content: space-between;
+    padding-inline: 1rem;
+  }
+
+  section {
+    padding-block: 2.5rem;
+  }
+
+  #inicio {
+    padding-block: 4rem;
+  }
+
+  #inicio p {
+    font-size: 1.125rem;
+  }
+}
+
+/* Botão do modo escuro */
+#tema {
+  margin-left: auto;
+  font: inherit;
+  color: var(--texto);
+  background: none;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+#tema:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+/* ===== Acabamento visual ===== */
+:root {
+  --faixa: light-dark(#14202e, #1b2a3b);
+}
+
+section {
+  max-width: none;
+  padding-inline: max(1.5rem, (100% - 61rem) / 2);
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+#inicio,
+#sobre {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  align-items: center;
+  gap: 3rem;
+}
+
+#inicio {
+  padding-block: 4rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.botao {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--destaque);
+  border-radius: 0.5rem;
+  background: var(--destaque);
+  color: var(--fundo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botao.vazado {
+  background: var(--fundo);
+  color: var(--destaque);
+}
+
+/* Engrenagens: o desenho técnico do topo */
+.desenho {
+  width: 100%;
+  max-width: 24rem;
+  justify-self: center;
+  fill: none;
+  stroke: var(--texto);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.desenho .eixos {
+  stroke: var(--destaque);
+  stroke-width: 1;
+  stroke-dasharray: 14 4 3 4;
+}
+
+.desenho .cota {
+  stroke: var(--destaque);
+  stroke-width: 1;
+}
+
+.desenho text {
+  fill: var(--destaque);
+  stroke: none;
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.grande {
+  transform-origin: 150px 230px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grande { animation: girar 40s linear infinite; }
+  .pequena { animation: girar 20s linear infinite reverse; }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* Sobre mim: ficha inspirada na legenda de um desenho técnico */
+#sobre {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--linha);
+}
+
+.ficha {
+  border: 2px solid var(--texto);
+}
+
+.ficha div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+}
+
+.ficha div + div {
+  border-top: 1px solid var(--texto);
+}
+
+.ficha dt,
+.ficha dd {
+  padding: 0.75rem 1rem;
+}
+
+.ficha dt {
+  border-right: 1px solid var(--texto);
+  color: var(--suave);
+}
+
+.ficha dd {
+  font-weight: 600;
+}
+
+/* Cartões */
+.cartao {
+  border-top: 4px solid var(--destaque);
+}
+
+.cartao:hover {
+  border-color: var(--destaque);
+}
+
+.icone {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: none;
+  stroke: var(--destaque);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Contato: faixa escura para fechar a página */
+#contato {
+  background: var(--faixa);
+  color: #fff;
+}
+
+#contato ul {
+  margin-top: 1.5rem;
+}
+
+#contato a {
+  color: #fff;
+  border: 1px solid #ffffff66;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  text-decoration: none;
+}
+
+#contato a:hover {
+  background: #fff;
+  color: #14202e;
+}
+
+#contato a:focus-visible {
+  outline-color: #fff;
+}
+
+footer {
+  border-top: 0;
+}
+
+@media (max-width: 40rem) {
+  section { padding-block: 3rem; }
+  .desenho { max-width: 17rem; }
+  .ficha div { grid-template-columns: 6.5rem 1fr; }
+}
