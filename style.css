@@ -1,4 +1,4 @@
-/* Cada cor tem a versão clara e a escura. A classe .escuro força a escura. */
+/* Cada cor tem a versão clara e a escura. A classe .escuro (menu, editor, contato) força a escura. */
 :root {
   color-scheme: light dark;
   --fundo: light-dark(#f6f7f4, #0c0d0c);
@@ -107,7 +107,7 @@ nav a:hover { color: var(--destaque); }
   text-decoration: none;
 }
 
-.botao.vazado { background: transparent; color: var(--limao); }
+.botao.vazado { background: transparent; border-color: var(--destaque); color: var(--destaque); }
 
 #tema {
   font: inherit;
@@ -156,7 +156,7 @@ footer {
 /* Editor de código */
 .editor {
   min-width: 0;
-  background: var(--superficie);
+  background-color: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: 0.75rem;
 }
@@ -241,7 +241,7 @@ footer {
   stroke-linejoin: round;
 }
 
-.midia .cor { stroke: var(--limao); }
+.midia .cor { stroke: var(--destaque); }
 
 .info h3 { font-size: 1.75rem; margin-bottom: 0.75rem; }
 .info p { color: var(--suave); max-width: 45ch; }
@@ -263,7 +263,7 @@ footer {
 }
 
 .links { display: flex; gap: 1.5rem; }
-.selo { font-size: 0.875rem; color: #f0b45a; }
+.selo { font-size: 0.875rem; color: light-dark(#8a5200, #f0b45a); }
 
 /* Contato e rodapé */
 #contato { border-top: 1px solid var(--linha); }
@@ -302,13 +302,57 @@ footer {
 }
 
 @media (max-width: 40rem) {
-  html { scroll-padding-top: 8rem; }
+  html { scroll-padding-top: 7rem; }
   .topo { padding-inline: 1rem; gap: 0.25rem 0.75rem; }
-  .marca strong { font-size: 0.95rem; }
+  .marca strong { font-size: 0.875rem; }
+  .logo { width: 2.25rem; height: 2.25rem; font-size: 1.4rem; }
+  #tema { font-size: 0.75rem; padding: 0.4rem 0.6rem; }
   .marca small { display: none; }
   .chamada { display: none; } /* no celular o botão do topo já existe no início */
-  nav { gap: 1.25rem; }
+  nav { justify-content: space-between; gap: 0.5rem; font-size: 0.875rem; }
   section { padding-block: 3rem; }
   .editor pre { font-size: 0.75rem; padding: 1rem; }
   .ficha div { grid-template-columns: 6.5rem 1fr; }
+}
+
+/* Logos do contato */
+#contato a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#contato svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+/* Animações ao passar o mouse ou focar com o teclado */
+@media (prefers-reduced-motion: no-preference) {
+  .botao, #tema, #contato a {
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s;
+  }
+
+  .botao:hover, .botao:focus-visible,
+  #tema:hover, #tema:focus-visible,
+  #contato a:hover, #contato a:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #b6f23c55;
+  }
+
+  .botao:active, #tema:active, #contato a:active { transform: translateY(0); }
+
+  #contato svg { transition: transform 0.25s; }
+  #contato a:hover svg { transform: scale(1.25) rotate(-8deg); }
+
+  /* sublinhado que cresce no menu e nos links dos projetos */
+  nav a, .links a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+    transition: background-size 0.25s, color 0.2s;
+  }
+
+  nav a:hover, nav a:focus-visible,
+  .links a:hover, .links a:focus-visible { background-size: 100% 2px; }
 }
