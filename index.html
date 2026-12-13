@@ -19,22 +19,28 @@
   </script>
 </head>
 <body>
-  <header>
-    <nav aria-label="Principal">
-      <a href="#inicio">Início</a>
-      <a href="#sobre">Sobre mim</a>
-      <a href="#ferramentas">Ferramentas</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
+  <header class="escuro">
+    <div class="topo">
+      <a class="marca" href="#inicio">
+        <span class="logo" aria-hidden="true">H</span>
+        <span><strong>Humberto Menezes</strong><small>Desenvolvedor em formação</small></span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#projetos">Projetos</a>
+        <a href="https://github.com/HMZ019">GitHub</a>
+      </nav>
+      <a class="botao chamada" href="#contato">Entre em contato</a>
       <button id="tema" type="button">Modo escuro</button>
-    </nav>
+    </div>
   </header>
 
   <main>
-    <section id="inicio">
+    <section id="inicio" class="escuro">
       <div>
-        <h1>Humberto</h1>
-        <p>Técnico em Mecatrônica de Manaus, construindo meu caminho como programador.</p>
+        <h1>HTML, CSS, JavaScript e IA aplicada</h1>
+        <p>Sou Humberto, Técnico em Mecatrônica de Manaus, me especializando em software.</p>
         <div class="acoes">
           <a class="botao" href="#projetos">Ver projetos</a>
           <a class="botao vazado" href="#contato">Falar comigo</a>
@@ -70,43 +76,50 @@
       </ul>
     </section>
 
-    <section id="projetos">
+    <section id="projetos" class="escuro">
       <h2>Projetos</h2>
-      <div class="cartoes">
-        <article class="cartao">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6 6.5h.01M9 6.5h.01"/></svg>
-          <h3>Portfólio</h3>
-          <p>Este site, feito com HTML, CSS e JavaScript puros.</p>
-          <div class="links">
-            <a href="https://github.com/HMZ019/portfolio">GitHub</a>
-            <a href="https://portfolio-gamma-lake-50.vercel.app/">Ver site</a>
+        <article class="projeto">
+          <div class="midia"><img src="img/portfolio.png" alt="Tela inicial deste portfólio" width="1280" height="800" loading="lazy"></div>
+          <div class="info">
+            <h3>Portfólio</h3>
+            <p>Este site, feito com HTML, CSS e JavaScript puros, com modo escuro e layout para celular.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="links">
+              <a href="https://github.com/HMZ019/portfolio">GitHub</a>
+              <a href="https://portfolio-gamma-lake-50.vercel.app/">Ver site</a>
+            </div>
           </div>
         </article>
-
-        <article class="cartao">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M12 7h8M12 17h8"/></svg>
-          <h3>Lista de tarefas com login</h3>
-          <p>Cada pessoa entra na sua conta e organiza as próprias tarefas.</p>
-          <span class="selo">Em breve</span>
+        <article class="projeto">
+          <div class="midia"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="60" y="24" width="200" height="152" rx="10"/><rect x="80" y="50" width="18" height="18" rx="4"/><path d="M112 59h120"/><rect x="80" y="90" width="18" height="18" rx="4"/><path d="M112 99h90"/><rect x="80" y="130" width="18" height="18" rx="4"/><path d="M112 139h108"/><path class="cor" d="M83 59l4 5 8-10M83 99l4 5 8-10"/></svg></div>
+          <div class="info">
+            <h3>Lista de tarefas com login</h3>
+            <p>Cada pessoa entra na sua conta e organiza as próprias tarefas.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <span class="selo">Em breve</span>
+          </div>
         </article>
-
-        <article class="cartao">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2v1M2 8h1M3.8 3.8l.7.7M12.2 3.8l-.7.7M9 20h9a3.5 3.5 0 000-7 5 5 0 00-9.500 1.500A2.8 2.8 0 009 20z"/></svg>
-          <h3>Painel do clima de Manaus</h3>
-          <p>Mostra o tempo e a previsão para Manaus.</p>
-          <span class="selo">Em breve</span>
+        <article class="projeto">
+          <div class="midia"><svg viewBox="0 0 320 200" aria-hidden="true"><circle class="cor" cx="115" cy="78" r="28"/><path class="cor" d="M115 34v-12M71 78H59M84 47l-9-9M146 47l9-9"/><path d="M110 150h105a30 30 0 000-60 46 46 0 00-88 12 25 25 0 00-17 48z"/></svg></div>
+          <div class="info">
+            <h3>Painel do clima de Manaus</h3>
+            <p>Mostra o tempo e a previsão para Manaus.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <span class="selo">Em breve</span>
+          </div>
         </article>
-
-        <article class="cartao">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21H5V3h10l4 4v3M8 8h6M8 12h4"/><circle cx="16" cy="16" r="3.500"/><path d="M18.500 18.500L22 22"/></svg>
-          <h3>Monitor de editais</h3>
-          <p>Acompanha a publicação de editais de concursos.</p>
-          <span class="selo">Em breve</span>
+        <article class="projeto">
+          <div class="midia"><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M90 22h90l40 40v116H90zM180 22v40h40"/><path d="M110 82h80M110 104h80M110 126h40"/><circle class="cor" cx="195" cy="140" r="26"/><path class="cor" d="M214 159l22 22"/></svg></div>
+          <div class="info">
+            <h3>Monitor de editais</h3>
+            <p>Acompanha a publicação de editais de concursos.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <span class="selo">Em breve</span>
+          </div>
         </article>
-      </div>
     </section>
 
-    <section id="contato">
+    <section id="contato" class="escuro">
       <h2>Contato</h2>
       <p>Quer conversar sobre uma vaga ou um projeto? Me chame.</p>
       <ul>
@@ -117,7 +130,7 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="escuro">
     <p>Humberto · Manaus (AM)</p>
   </footer>
 
