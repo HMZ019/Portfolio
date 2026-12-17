@@ -9,12 +9,14 @@
   <meta property="og:title" content="Humberto | Portfólio">
   <meta property="og:description" content="Projetos e contato de Humberto, programador em formação de Manaus.">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b6f23c'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%230c0d0c'%3EH%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>
-    // aplica o tema salvo antes de desenhar a página, para não piscar
+    // Aplica o tema salvo e sinaliza suporte a JS antes de desenhar a página
+    document.documentElement.classList.add("js-ativo");
     document.documentElement.style.colorScheme = localStorage.getItem("tema") || "";
   </script>
 </head>
@@ -26,9 +28,9 @@
         <span><strong>Humberto Menezes</strong><small>Desenvolvedor em formação</small></span>
       </a>
       <nav aria-label="Principal">
-        <a href="#sobre">Sobre mim</a>
-        <a href="#ferramentas">Ferramentas</a>
-        <a href="#projetos">Projetos</a>
+        <a href="#sobre" data-secao="sobre">Sobre mim</a>
+        <a href="#ferramentas" data-secao="ferramentas">Ferramentas</a>
+        <a href="#projetos" data-secao="projetos">Projetos</a>
         <a href="https://github.com/HMZ019">GitHub</a>
       </nav>
       <a class="botao chamada" href="#contato">Entre em contato</a>
@@ -37,27 +39,102 @@
   </header>
 
   <main>
-    <section id="inicio">
-      <div>
+    <section id="inicio" class="secao-pcb secao-ativa">
+      <div class="hero-texto">
+        <p class="selo-bancada"><span class="led ativo" aria-hidden="true"></span> Manaus, AM · Mecatrônica + Software</p>
         <h1>HTML, CSS, JavaScript e IA aplicada</h1>
-        <p>Sou Humberto, Técnico em Mecatrônica de Manaus, me especializando em software.</p>
+        <p class="hero-resumo">Sou Humberto, Técnico em Mecatrônica de Manaus, me especializando em software.</p>
         <div class="acoes">
           <a class="botao" href="#projetos">Ver projetos</a>
           <a class="botao vazado" href="#contato">Falar comigo</a>
         </div>
       </div>
-      <div class="editor escuro">
-        <div class="editor-barra">dev.js</div>
-        <pre><code><span class="linha" style="--i:0"><span class="palavra">const</span> dev = {</span><span class="linha" style="--i:1">  <span class="chave">nome</span>: <span class="texto">"Humberto"</span>,</span><span class="linha" style="--i:2">  <span class="chave">cidade</span>: <span class="texto">"Manaus"</span>,</span><span class="linha" style="--i:3">  <span class="chave">base</span>: <span class="texto">"Mecatrônica"</span>,</span><span class="linha" style="--i:4">  <span class="chave">foco</span>: <span class="texto">"Software"</span>,</span><span class="linha" style="--i:5">  <span class="chave">ferramentas</span>: [<span class="texto">"Claude"</span>, <span class="texto">"Antigravity"</span>],</span><span class="linha" style="--i:6">};</span></code></pre>
+
+      <div class="editor bancada escuro">
+        <div class="visor-braco">
+          <div class="visor-topo">
+            <span class="visor-titulo"><span class="led ativo" aria-hidden="true"></span> braço_2d.sim</span>
+            <div class="telemetria" aria-label="Telemetria do braço robótico">
+              <span>θ1 <strong id="val-t1">98°</strong></span>
+              <span>θ2 <strong id="val-t2">-82°</strong></span>
+              <span id="val-xy">X: 40 Y: 75</span>
+            </div>
+            <button type="button" id="btn-demo-braco" class="botao-demo">Demonstrar ciclo</button>
+          </div>
+
+          <svg id="svg-braco" viewBox="0 0 360 175" role="img" aria-label="Simulador interativo de braço robótico planar de dois elos que acompanha o ponteiro">
+            <defs>
+              <pattern id="grade-bancada" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(182, 242, 60, 0.08)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="360" height="175" fill="url(#grade-bancada)" />
+            <line class="bancada-linha" x1="20" y1="152" x2="340" y2="152" />
+            <path class="workspace-arco" d="M 68 152 A 112 112 0 0 1 292 152" />
+            <path class="workspace-arco interno" d="M 164 152 A 16 16 0 0 1 196 152" />
+
+            <g id="alvo-braco" transform="translate(220, 77)">
+              <circle class="alvo-anel" cx="0" cy="0" r="8" />
+              <path class="alvo-mira" d="M -12 0 L -5 0 M 5 0 L 12 0 M 0 -12 L 0 -5 M 0 5 L 0 12" />
+            </g>
+
+            <path class="pedestal" d="M 162 164 L 168 152 L 192 152 L 198 164 Z" />
+            <line id="elo1" class="elo elo-primario" x1="180" y1="152" x2="172" y2="91" />
+            <line id="elo2" class="elo elo-secundario" x1="172" y1="91" x2="220" y2="77" />
+
+            <g id="garra" transform="translate(220, 77) rotate(-16)">
+              <path id="garra-dedos" class="garra-dedos" d="M 0 -4 L 9 -7 L 13 -3 M 0 4 L 9 7 L 13 3" />
+              <circle class="garra-led" cx="0" cy="0" r="3.5" />
+            </g>
+
+            <circle class="junta" cx="180" cy="152" r="6" />
+            <circle class="junta-miolo" cx="180" cy="152" r="2.2" />
+            <circle id="junta-cotovelo" class="junta" cx="172" cy="91" r="5" />
+            <circle id="junta-cotovelo-miolo" class="junta-miolo" cx="172" cy="91" r="2" />
+          </svg>
+        </div>
+
+        <div class="editor-barra" role="tablist" aria-label="Arquivos do editor">
+          <button type="button" class="aba ativa" id="tab-dev" role="tab" aria-selected="true" aria-controls="painel-dev" data-aba="dev">dev.js</button>
+          <button type="button" class="aba" id="tab-ik" role="tab" aria-selected="false" aria-controls="painel-ik" data-aba="ik">cinematica.js</button>
+          <button type="button" class="aba" id="tab-terminal" role="tab" aria-selected="false" aria-controls="painel-terminal" data-aba="terminal">terminal</button>
+        </div>
+
+        <div id="painel-dev" class="editor-painel" role="tabpanel" aria-labelledby="tab-dev">
+          <pre><code><span class="linha" data-linha="1" style="--i:0"><span class="palavra">const</span> dev = {</span><span class="linha" data-linha="2" style="--i:1">  <span class="chave">nome</span>: <span class="texto">"Humberto"</span>,</span><span class="linha" data-linha="3" style="--i:2">  <span class="chave">cidade</span>: <span class="texto">"Manaus"</span>,</span><span class="linha" data-linha="4" style="--i:3">  <span class="chave">base</span>: <span class="texto">"Mecatrônica"</span>,</span><span class="linha" data-linha="5" style="--i:4">  <span class="chave">foco</span>: <span class="texto">"Software"</span>,</span><span class="linha" data-linha="6" style="--i:5">  <span class="chave">ferramentas</span>: [<span class="texto">"Claude"</span>, <span class="texto">"Antigravity"</span>],</span><span class="linha" data-linha="7" style="--i:6">  <span class="chave">braco</span>: <span class="texto">"<span id="dev-braco-status">operacional</span>"</span>,</span><span class="linha" data-linha="8" style="--i:7">};<span class="cursor-ide" aria-hidden="true"></span></span></code></pre>
+        </div>
+
+        <div id="painel-ik" class="editor-painel" role="tabpanel" aria-labelledby="tab-ik" hidden>
+          <pre><code><span class="linha" data-linha="1"><span class="comentario">// Cinemática inversa planar (L1 = 62, L2 = 50)</span></span><span class="linha" data-linha="2"><span class="palavra">const</span> alvo = { <span class="chave">x</span>: <span id="ik-x" class="numero">40</span>, <span class="chave">y</span>: <span id="ik-y" class="numero">75</span> };</span><span class="linha" data-linha="3"><span class="palavra">const</span> d = Math.hypot(alvo.x, alvo.y);</span><span class="linha" data-linha="4"><span class="palavra">const</span> cosT2 = clamp((d*d - L1*L1 - L2*L2) / (<span class="numero">2</span>*L1*L2), -<span class="numero">1</span>, <span class="numero">1</span>);</span><span class="linha" data-linha="5"><span class="palavra">const</span> theta2 = sinal * Math.acos(cosT2);</span><span class="linha" data-linha="6"><span class="palavra">const</span> theta1 = atan2(alvo.y, alvo.x)</span><span class="linha" data-linha="7">  - atan2(L2 * sin(theta2), L1 + L2 * cos(theta2));</span><span class="linha" data-linha="8"><span class="comentario">// θ1 = <span id="ik-t1">97.5</span>° · θ2 = <span id="ik-t2">-81.8</span>°</span></span></code></pre>
+        </div>
+
+        <div id="painel-terminal" class="editor-painel painel-terminal" role="tabpanel" aria-labelledby="tab-terminal" hidden>
+          <div id="terminal-saida" class="terminal-saida" aria-live="polite">
+            <p class="term-linha"><span class="term-ok">sistema pronto.</span> Clique em um atalho ou digite <kbd>help</kbd>.</p>
+          </div>
+          <div class="atalhos-terminal" aria-label="Comandos rápidos">
+            <button type="button" class="chip-cmd" data-cmd="help">help</button>
+            <button type="button" class="chip-cmd" data-cmd="projetos">projetos</button>
+            <button type="button" class="chip-cmd" data-cmd="braco">braco</button>
+            <button type="button" class="chip-cmd" data-cmd="skills">skills</button>
+            <button type="button" class="chip-cmd" data-cmd="contato">contato</button>
+            <button type="button" class="chip-cmd" data-cmd="tema">tema</button>
+            <button type="button" class="chip-cmd" data-cmd="limpar">limpar</button>
+          </div>
+          <form id="terminal-form" class="terminal-form">
+            <label for="terminal-input" class="terminal-prompt">humberto@manaus:~$</label>
+            <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Digite um comando (ex: help)...">
+          </form>
+        </div>
       </div>
     </section>
 
-    <section id="sobre">
-      <div>
+    <section id="sobre" class="secao-pcb">
+      <div class="revelar">
         <h2>Sobre mim</h2>
         <p>Tenho 18 anos, moro em Manaus (AM) e sou Técnico em Mecatrônica. Estou aprendendo programação e quero atuar como programador.</p>
       </div>
-      <dl class="ficha">
+      <dl class="ficha revelar">
         <div><dt>Cidade</dt><dd>Manaus (AM)</dd></div>
         <div><dt>Formação</dt><dd>Técnico em Mecatrônica</dd></div>
         <div><dt>Estudando</dt><dd>HTML, CSS e JavaScript</dd></div>
@@ -65,96 +142,98 @@
       </dl>
     </section>
 
-    <section id="ferramentas">
-      <h2>Ferramentas</h2>
+    <section id="ferramentas" class="secao-pcb">
+      <h2 class="revelar">Ferramentas</h2>
       <ul class="ferramentas">
-        <li><h3>Claude</h3><p>IA da Anthropic. Me ajuda a planejar, entender e revisar código.</p></li>
-        <li><h3>Antigravity</h3><p>Ambiente de desenvolvimento do Google com agentes de IA.</p></li>
-        <li><h3>HTML, CSS e JavaScript</h3><p>A base deste site, sem framework.</p></li>
-        <li><h3>Git e GitHub</h3><p>Guardam o histórico e o código dos projetos.</p></li>
-        <li><h3>Vercel</h3><p>Publica o site a cada envio para o GitHub.</p></li>
+        <li class="revelar"><h3>Claude</h3><p>IA da Anthropic. Me ajuda a planejar, entender e revisar código.</p></li>
+        <li class="revelar"><h3>Antigravity</h3><p>Ambiente de desenvolvimento do Google com agentes de IA.</p></li>
+        <li class="revelar"><h3>HTML, CSS e JavaScript</h3><p>A base deste site, sem framework.</p></li>
+        <li class="revelar"><h3>Git e GitHub</h3><p>Guardam o histórico e o código dos projetos.</p></li>
+        <li class="revelar"><h3>Vercel</h3><p>Publica o site a cada envio para o GitHub.</p></li>
       </ul>
     </section>
 
-    <section id="projetos">
-      <h2>Projetos</h2>
-        <article class="projeto">
-          <div class="midia"><img src="img/geonexus.png" alt="Globo 3D do GeoNexus mostrando a América do Sul" width="1280" height="800" loading="lazy"></div>
-          <div class="info">
-            <h3>GeoNexus, o Simulador Vivo</h3>
-            <p>Geografia em um globo 3D com dados em tempo real, simuladores, lições, questões de ENEM e ranking.</p>
-            <ul class="tags"><li>React</li><li>Three.js</li><li>Firebase</li><li>Tailwind CSS</li></ul>
-            <div class="links">
-              <a href="https://geonexus-theta.vercel.app/">Ver site</a>
-            </div>
+    <section id="projetos" class="secao-pcb">
+      <h2 class="revelar">Projetos</h2>
+      <article class="projeto revelar">
+        <div class="midia"><img src="img/geonexus.png" alt="Globo 3D do GeoNexus mostrando a América do Sul" width="1280" height="800" loading="lazy"></div>
+        <div class="info">
+          <h3><span class="led ativo" title="Projeto publicado" aria-hidden="true"></span>GeoNexus, o Simulador Vivo</h3>
+          <p>Geografia em um globo 3D com dados em tempo real, simuladores, lições, questões de ENEM e ranking.</p>
+          <ul class="tags"><li>React</li><li>Three.js</li><li>Firebase</li><li>Tailwind CSS</li></ul>
+          <div class="links">
+            <a href="https://geonexus-theta.vercel.app/">Ver site</a>
           </div>
-        </article>
-        <article class="projeto">
-          <div class="midia"><img src="img/cal.png" alt="Tela da calculadora CAL+" width="1280" height="800" loading="lazy"></div>
-          <div class="info">
-            <h3>CAL+</h3>
-            <p>Calculadora, conversor e utilidades em português, pensado primeiro para o celular.</p>
-            <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
-            <div class="links">
-              <a href="https://cal-plus-six.vercel.app/">Ver site</a>
-            </div>
+        </div>
+      </article>
+      <article class="projeto revelar">
+        <div class="midia"><img src="img/cal.png" alt="Tela da calculadora CAL+" width="1280" height="800" loading="lazy"></div>
+        <div class="info">
+          <h3><span class="led ativo" title="Projeto publicado" aria-hidden="true"></span>CAL+</h3>
+          <p>Calculadora, conversor e utilidades em português, pensado primeiro para o celular.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+          <div class="links">
+            <a href="https://cal-plus-six.vercel.app/">Ver site</a>
           </div>
-        </article>
-        <article class="projeto">
-          <div class="midia"><img src="img/portfolio.png" alt="Tela inicial deste portfólio" width="1280" height="800" loading="lazy"></div>
-          <div class="info">
-            <h3>Portfólio</h3>
-            <p>Este site, feito com HTML, CSS e JavaScript puros, com modo escuro e layout para celular.</p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <div class="links">
-              <a href="https://github.com/HMZ019/portfolio">GitHub</a>
-              <a href="https://portfolio-gamma-lake-50.vercel.app/">Ver site</a>
-            </div>
+        </div>
+      </article>
+      <article class="projeto revelar">
+        <div class="midia"><img src="img/portfolio.png" alt="Tela inicial deste portfólio" width="1280" height="800" loading="lazy"></div>
+        <div class="info">
+          <h3><span class="led ativo" title="Projeto publicado" aria-hidden="true"></span>Portfólio</h3>
+          <p>Este site, feito com HTML, CSS e JavaScript puros, com modo escuro e layout para celular.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="links">
+            <a href="https://github.com/HMZ019/portfolio">GitHub</a>
+            <a href="https://portfolio-gamma-lake-50.vercel.app/">Ver site</a>
           </div>
-        </article>
-        <article class="projeto">
-          <div class="midia"><img src="img/zefirum.png" alt="Painel do Zefirum com o clima de Manaus" width="1280" height="800" loading="lazy"></div>
-          <div class="info">
-            <h3>Zefirum</h3>
-            <p>O clima de Manaus: condição atual, gráfico das próximas 24 horas e previsão de 7 dias.</p>
-            <ul class="tags"><li>React</li><li>Vite</li><li>Recharts</li></ul>
-            <div class="links">
-              <a href="https://github.com/HMZ019/Zefirum">GitHub</a>
-              <a href="https://zefirum.vercel.app/">Ver site</a>
-            </div>
+        </div>
+      </article>
+      <article class="projeto revelar">
+        <div class="midia"><img src="img/zefirum.png" alt="Painel do Zefirum com o clima de Manaus" width="1280" height="800" loading="lazy"></div>
+        <div class="info">
+          <h3><span class="led ativo" title="Projeto publicado" aria-hidden="true"></span>Zefirum</h3>
+          <p>O clima de Manaus: condição atual, gráfico das próximas 24 horas e previsão de 7 dias.</p>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Recharts</li></ul>
+          <div class="links">
+            <a href="https://github.com/HMZ019/Zefirum">GitHub</a>
+            <a href="https://zefirum.vercel.app/">Ver site</a>
           </div>
-        </article>
-        <article class="projeto">
-          <div class="midia"><img src="img/flashcards.png" alt="Tela inicial do app Flashcards e Quiz com IA" width="1280" height="800" loading="lazy"></div>
-          <div class="info">
-            <h3>Flashcards e Quiz com IA</h3>
-            <p>Cole um texto ou envie um PDF: o Gemini monta os cartões e o quiz, e você estuda um cartão por vez.</p>
-            <ul class="tags"><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li></ul>
-            <div class="links">
-              <a href="https://github.com/HMZ019/flashcards-quiz-ia">GitHub</a>
-              <a href="https://flashcards-quiz-ia.vercel.app/">Ver site</a>
-            </div>
+        </div>
+      </article>
+      <article class="projeto revelar">
+        <div class="midia"><img src="img/flashcards.png" alt="Tela inicial do app Flashcards e Quiz com IA" width="1280" height="800" loading="lazy"></div>
+        <div class="info">
+          <h3><span class="led ativo" title="Projeto publicado" aria-hidden="true"></span>Flashcards e Quiz com IA</h3>
+          <p>Cole um texto ou envie um PDF: o Gemini monta os cartões e o quiz, e você estuda um cartão por vez.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li></ul>
+          <div class="links">
+            <a href="https://github.com/HMZ019/flashcards-quiz-ia">GitHub</a>
+            <a href="https://flashcards-quiz-ia.vercel.app/">Ver site</a>
           </div>
-        </article>
-        <article class="projeto">
-          <div class="midia"><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M90 22h90l40 40v116H90zM180 22v40h40"/><path d="M110 82h80M110 104h80M110 126h40"/><circle class="cor" cx="195" cy="140" r="26"/><path class="cor" d="M214 159l22 22"/></svg></div>
-          <div class="info">
-            <h3>Monitor de editais</h3>
-            <p>Acompanha a publicação de editais de concursos.</p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <span class="selo">Em breve</span>
-          </div>
-        </article>
+        </div>
+      </article>
+      <article class="projeto revelar">
+        <div class="midia"><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M90 22h90l40 40v116H90zM180 22v40h40"/><path d="M110 82h80M110 104h80M110 126h40"/><circle class="cor" cx="195" cy="140" r="26"/><path class="cor" d="M214 159l22 22"/></svg></div>
+        <div class="info">
+          <h3><span class="led espera" title="Em desenvolvimento" aria-hidden="true"></span>Monitor de editais</h3>
+          <p>Acompanha a publicação de editais de concursos.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <span class="selo">Em breve</span>
+        </div>
+      </article>
     </section>
 
-    <section id="contato" class="escuro">
-      <h2>Contato</h2>
-      <p>Quer conversar sobre uma vaga ou um projeto? Me chame.</p>
-      <ul>
-        <li><a href="https://github.com/HMZ019"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/humberto-menezes"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h12a2 2 0 012 2v12a2 2 0 01-2 2H2a2 2 0 01-2-2V2a2 2 0 012-2zM2.5 6v7.5h2.4V6zM3.7 2.3a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zM6.6 6v7.5H9V9.8c0-1.9 2.3-2 2.3 0v3.7h2.4V9c0-3.5-3.7-3.4-4.7-1.7V6z"/></svg>LinkedIn</a></li>
-        <li><a href="mailto:Humbertomenezes2008@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M1.6 13.5V3L8 8l6.4-5v10.5"/></svg>Gmail</a></li>
-      </ul>
+    <section id="contato" class="escuro secao-pcb">
+      <div class="revelar">
+        <h2>Contato</h2>
+        <p>Quer conversar sobre uma vaga ou um projeto? Me chame.</p>
+        <ul>
+          <li><a href="https://github.com/HMZ019"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/humberto-menezes"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h12a2 2 0 012 2v12a2 2 0 01-2 2H2a2 2 0 01-2-2V2a2 2 0 012-2zM2.5 6v7.5h2.4V6zM3.7 2.3a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zM6.6 6v7.5H9V9.8c0-1.9 2.3-2 2.3 0v3.7h2.4V9c0-3.5-3.7-3.4-4.7-1.7V6z"/></svg>LinkedIn</a></li>
+          <li><a href="mailto:Humbertomenezes2008@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M1.6 13.5V3L8 8l6.4-5v10.5"/></svg>Gmail</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
